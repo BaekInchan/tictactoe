@@ -3,14 +3,15 @@ using UnityEngine;
 public class AIState : BasePlayerState
 {
 
-    public override void OnEnter(GameLogic gameLogic)
+    public override async void OnEnter(GameLogic gameLogic)
     {
         GameManager.Instance.SetGameTurnPanel(GameUIController.GameTurnPanelType.BTurn);
 
         var board = gameLogic.GetBoard();
 
         // TODO : AI ¿¬»ê
-        var result = TicTacToeAI.GetBestMove(board);
+        //var result = TicTacToeAI.GetBestMove(board);
+        var result = await OmokAI.GetBestMove(board);
         if (result.HasValue)
         {
             HandleMove(gameLogic,result.Value.row,result.Value.col);
